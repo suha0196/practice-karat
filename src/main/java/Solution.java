@@ -174,6 +174,7 @@ class Membership {
                     .computeIfAbsent(id, v -> new ArrayList<>())
                     .add(workout);
         }
+
     }
 
     //2.2 The `getAverageWorkoutDurations` function should calculate

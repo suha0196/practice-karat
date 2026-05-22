@@ -116,29 +116,71 @@ class StockCollection {
 
     }
 
-    Object[] getBiggestChange(){
-        if (priceRecords == null || priceRecords.size() < 2) {
+//    Object[] getBiggestChange(){
+//        if (priceRecords == null || priceRecords.size() < 2) {
+//            return null;
+//        }
+//        List<PriceRecord> sorted = new ArrayList<>(priceRecords);
+//        sorted.sort(Comparator.comparing(p -> p.date));
+//        int maxChange = sorted.get(1).price - sorted.get(0).price;
+//        String startDate = sorted.get(0).date;
+//        String endDate = sorted.get(1).date;
+//
+//        for (int i = 2; i < sorted.size(); i++) {
+//            PriceRecord prev = sorted.get(i - 1);
+//            PriceRecord curr = sorted.get(i);
+//
+//            int change = curr.price - prev.price;
+//
+//            if (Math.abs(change) > Math.abs(maxChange)) {
+//                maxChange = change;
+//                startDate = prev.date;
+//                endDate = curr.date;
+//            }
+//        }
+//        return new Object[] {maxChange , startDate, endDate};
+//    }
+
+    /*public Object[] getBiggestChange() {
+        if(priceRecords.size() < 2) {
+            return null;
+        }
+        List<PriceRecord> sortedRecords = new ArrayList<>(priceRecords);
+        sortedRecords.sort(Comparator.comparing(p -> p.date));
+
+        int maxChange = sortedRecords.get(1).price - sortedRecords.get(0).price;
+        String startDate = sortedRecords.get(0).date;
+        String endDate = sortedRecords.get(1).date;
+
+        for(int i = 2; i < sortedRecords.size(); i++) {
+            int change = sortedRecords.get(i).price - sortedRecords.get(i-1).price;
+            if(Math.abs(change) > Math.abs(maxChange)) {
+                maxChange = change;
+                startDate = sortedRecords.get(i-1).date;
+                endDate = sortedRecords.get(i).date;
+            }
+        }
+        return new Object[]{maxChange, startDate, endDate};
+    }*/
+
+    public Object[] getBiggestChange() {
+        if(priceRecords.size() < 2) {
             return null;
         }
         List<PriceRecord> sorted = new ArrayList<>(priceRecords);
-        sorted.sort(Comparator.comparing(p -> p.date));
+        sorted.sort(Comparator.comparing(p-> p.date));
         int maxChange = sorted.get(1).price - sorted.get(0).price;
         String startDate = sorted.get(0).date;
         String endDate = sorted.get(1).date;
-
-        for (int i = 2; i < sorted.size(); i++) {
-            PriceRecord prev = sorted.get(i - 1);
-            PriceRecord curr = sorted.get(i);
-
-            int change = curr.price - prev.price;
-
-            if (Math.abs(change) > Math.abs(maxChange)) {
-                maxChange = change;
-                startDate = prev.date;
-                endDate = curr.date;
+        for(int i = 2; i < sorted.size(); i++) {
+            int currentChange = sorted.get(i).price - sorted.get(i-1).price;
+            if(Math.abs(currentChange) > Math.abs(maxChange)){
+                maxChange = currentChange;
+                startDate = sorted.get(i-1).date;
+                endDate = sorted.get(i).date;
             }
         }
-        return new Object[] {maxChange , startDate, endDate};
+        return new Object[] {maxChange, startDate, endDate};
     }
 }
 
